@@ -92,7 +92,7 @@ export default function DoctorDashboard() {
             date.getDate() === now.getDate() &&
             date.getMonth() === now.getMonth() &&
             date.getFullYear() === now.getFullYear() &&
-            appt.status === Pending &&
+            appt.status === "Pending" &&
             doctorId === uid
         );
     })
