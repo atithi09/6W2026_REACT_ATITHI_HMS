@@ -58,6 +58,10 @@ export default function ConsultationForm() {
         apiKey: import.meta.env.VITE_GROQ_API_KEY,
         dangerouslyAllowBrowser: true
     });
+    console.log(
+  "API Key available:",
+  Boolean(import.meta.env.VITE_GROQ_API_KEY)
+);
     const askAI = async () => {
 
         if (!question.trim()) {
@@ -177,6 +181,7 @@ GENERAL RULES:
 
         }
     };
+    
 
     async function fetchDoctors() {
         let res = await DoctorServices.all()
