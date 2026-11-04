@@ -73,10 +73,7 @@ export default function ManageDoctor() {
                             <div className="col-lg-8 ">
                                 <h1 className="heading-title">Doctors</h1>
                                 <p className="mb-0">
-                                    Odio et unde deleniti. Deserunt numquam exercitationem. Officiis
-                                    quo odio sint voluptas consequatur ut a odio voluptatem. Sit
-                                    dolorum debitis veritatis natus dolores. Quasi ratione sint. Sit
-                                    quaerat ipsum dolorem.
+                                    Manage the hospital's medical staff efficiently. Add new doctors, update their professional details, manage their specializations, and maintain doctor records to ensure smooth coordination and effective healthcare services.
                                 </p>
                             </div>
                         </div>

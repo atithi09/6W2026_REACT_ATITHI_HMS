@@ -58,10 +58,7 @@ export default function ConsultationForm() {
         apiKey: import.meta.env.VITE_GROQ_API_KEY,
         dangerouslyAllowBrowser: true
     });
-    console.log(
-  "API Key available:",
-  Boolean(import.meta.env.VITE_GROQ_API_KEY)
-);
+   
     const askAI = async () => {
 
         if (!question.trim()) {
@@ -140,7 +137,7 @@ GENERAL RULES:
                     }
                 ],
 
-               model: "openai/gpt-oss-120b",
+               model: "llama-3.3-70b-versatile",
 
                 temperature: 0.2,
 
@@ -505,7 +502,7 @@ GENERAL RULES:
                         <textarea
                             className="form-control"
                             rows="5"
-                            placeholder="Ask something..."
+                            placeholder="Type patient case details here..."
                             value={question}
                             onChange={(e) => setQuestion(e.target.value)}
                             disabled={loading}

@@ -65,10 +65,7 @@ export default function ManagePatient() {
                             <div className="col-lg-8">
                                 <h1 className="heading-title"> Manage Patients</h1>
                                 <p className="mb-0">
-                                    Odio et unde deleniti. Deserunt numquam exercitationem. Officiis
-                                    quo odio sint voluptas consequatur ut a odio voluptatem. Sit
-                                    dolorum debitis veritatis natus dolores. Quasi ratione sint. Sit
-                                    quaerat ipsum dolorem.
+                                   View and manage patient records efficiently. Access patient information, monitor registered patients, and maintain accurate medical records to ensure organized patient management and better healthcare coordination.
                                 </p>
                             </div>
                         </div>

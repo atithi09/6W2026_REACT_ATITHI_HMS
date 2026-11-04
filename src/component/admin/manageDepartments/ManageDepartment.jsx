@@ -64,10 +64,7 @@ export default function ManageDepartment() {
                             <div className="col-lg-8">
                                 <h1 className="heading-title ">Departments</h1>
                                 <p className="mb-0">
-                                    Odio et unde deleniti. Deserunt numquam exercitationem. Officiis
-                                    quo odio sint voluptas consequatur ut a odio voluptatem. Sit
-                                    dolorum debitis veritatis natus dolores. Quasi ratione sint. Sit
-                                    quaerat ipsum dolorem.
+                                   Organize and manage hospital departments efficiently. Add new departments, update existing department details, and maintain an organized list of medical specializations to ensure smooth hospital operations.
                                 </p>
                             </div>
                         </div>
