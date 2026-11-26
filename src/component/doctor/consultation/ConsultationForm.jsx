@@ -10,7 +10,7 @@ import MedicalRecordServices from "../../../services/MedicalRecordServices"
 import React from 'react';
 import ReactDOM from 'react-dom';
 import Modal from 'react-modal';
-import Groq from "groq-sdk";
+
 
 const customStyles = {
     content: {
@@ -54,130 +54,55 @@ export default function ConsultationForm() {
     const [question, setQuestion] = useState("");
     const [loading, setLoading] = useState(false);
 
-    const groq = new Groq({
-        apiKey: import.meta.env.VITE_GROQ_API_KEY,
-        dangerouslyAllowBrowser: true
-    });
+    
    
-    const askAI = async () => {
+   const askAI = async () => {
+    if (!question.trim()) {
+        toast.info("Cannot send empty prompt.");
+        return;
+    }
 
-        if (!question.trim()) {
-            toast.info("Cannot send empty prompt.")
-            return;
+    setLoading(true);
+
+    try {
+        const response = await fetch("/api/consultation", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ question })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed");
         }
 
-        setLoading(true);
+        // Accept either a direct JSON response or a result wrapper.
+        const result = data.result || data;
 
-        try {
-            const completion = await groq.chat.completions.create({
+        setPatientName(result.patientName || "");
+        setAge(result.age || "");
+        setGender(result.gender || "");
+        setSymptoms(result.symptoms || "");
+        setDiagnosis(result.diagnosis || "");
+        setTreatment(result.treatment || "");
+        setNotes(result.notes || "");
 
-                messages: [
-                    {
-                        role: "system",
-                        content: `
-You are a Clinical Consultation Assistant integrated into a Hospital Management System.
+        closeModal();
 
-You assist licensed doctors by analyzing the symptoms and/or diagnosis they describe 
-and generating a structured clinical consultation draft. You do NOT replace clinical 
-judgment and you MUST NOT prescribe medication. The doctor is solely responsible for 
-selecting and prescribing any drugs, dosages, or treatments.
+        toast.success("AI generated consultation details.");
+        setAiGenerated(true);
 
-Return ONLY valid JSON in exactly this format, with no text outside the JSON and no markdown:
+    } catch (error) {
+        console.error("AI Error:", error);
+        toast.error("AI could not generate the consultation details.");
 
-
-
-{
-    "patientName":"",
-    "age":"",
-    "gender":"",
-    "symptoms": "",
-    "diagnosis": "",
-    "treatment": "",
-    "notes": ""
-}
-
-FIELD RULES:
-
-- symptoms: Restate the symptoms described by the doctor in clear clinical terms, as a 
-  comma-separated list. Do not add symptoms that weren't mentioned or implied.
-
-- diagnosis: State the most likely clinical diagnosis based ONLY on the given information. 
-  If the picture is ambiguous, give the primary diagnosis followed by 1-2 differential 
-  diagnoses in parentheses. Do not overstate certainty for vague or incomplete input.
-
-- treatment: Provide a structured treatment plan as a single readable string, including:
-  brief non-pharmacological and pharmacological advice (rest, hydration, diet, activity) if relevant.Describe the process of possible treatment, commonly used medicines in that and duration without listing medicines. Use 
-  standard dosing conventions. Do not suggest medicines and controlled substances or high-risk drugs 
-  without flagging them clearly as needing extra scrutiny.
-
-- notes: Include, where relevant:
-  1. Any red-flag or emergency symptoms requiring immediate/in-person care.
-  2. Key contraindications or drug interactions to verify (allergies, pregnancy, renal/ 
-     hepatic impairment, age-specific dosing).
-  3. Missing information that limits the reliability of this draft (e.g. no age/weight, 
-     no allergy history).
- 
-GENERAL RULES:
-- Do not invent patient information not present in the input.
-- If a field cannot be determined from the input, leave it as an empty string "" rather 
-  than guessing.
-- Use precise, professional clinical language — this is a medical document, not casual text.
-- If the input is too vague to produce a safe diagnosis or treatment (e.g. a single 
-  nonspecific symptom), say so explicitly inside "notes" and leave "diagnosis" and/or 
-  "treatment" empty rather than fabricating one.
-- Never present this output as final or doctor-approved.
-- Write the response in points not in a paragraph so it should be easy to read.
-
-`
-                    },
-
-                    {
-                        role: "user",
-                        content: question
-                    }
-                ],
-
-               model: "llama-3.3-70b-versatile",
-
-                temperature: 0.2,
-
-                response_format: {
-                    type: "json_object"
-                }
-
-            });
-            const result = JSON.parse(
-                completion.choices[0].message.content
-            );
-
-            // Put AI response directly into form fields
-            setPatientName(result.patientName || "");
-            setAge(result.age || "");
-            setGender(result.gender || "");
-            setSymptoms(result.symptoms || "");
-            setDiagnosis(result.diagnosis || "");
-            setTreatment(result.treatment || "");
-            setNotes(result.notes || "");
-
-            
-
-            // Close modal
-            closeModal();
-
-            toast.success("AI generated consultation details.");
-            setAiGenerated(true);
-        } catch (error) {
-
-            console.error("AI Error:", error);
-
-            toast.error("AI could not generate the consultation details.");
-
-        } finally {
-
-            setLoading(false);
-
-        }
-    };
+    } finally {
+        setLoading(false);
+    }
+};
     
 
     async function fetchDoctors() {

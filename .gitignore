@@ -31,3 +31,5 @@ firebase-debug.log
 # misc
 *.local
 .env
+.vercel
+.env*
