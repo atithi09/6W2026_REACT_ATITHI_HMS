@@ -92,10 +92,12 @@ export default function DoctorDashboard() {
             date.getDate() === now.getDate() &&
             date.getMonth() === now.getMonth() &&
             date.getFullYear() === now.getFullYear() &&
-            appt.status === "Pending" &&
+            appt.appointmentStatus === "Pending" &&
             doctorId === uid
         );
     })
+
+
     const completedAppointments = appointments.filter((appt) => {
 
         if (!appt.createdAt) return false;
@@ -107,7 +109,7 @@ export default function DoctorDashboard() {
         return (
             date.getMonth() === now.getMonth() &&
             date.getFullYear() === now.getFullYear() &&
-            appt.status === "Completed" &&
+            appt.appointmentStatus === "Completed" &&
             appt.doctorId === uid
         );
     });
@@ -121,7 +123,7 @@ export default function DoctorDashboard() {
 
         return (
             date.getFullYear() === now.getFullYear() &&
-            appt.status === "Pending" &&
+            appt.appointmentStatus === "Pending" &&
             appt.doctorId === uid
         );
     });
